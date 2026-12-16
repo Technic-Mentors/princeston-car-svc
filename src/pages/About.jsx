@@ -3,8 +3,13 @@ import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Check, Plane, Baby, Building2 } from "lucide-react";
 import PageHero from "../components/PageHero";
+import SectionHeading from "../components/SectionHeading";
 import Reveal from "../components/Reveal";
+import FAQAccordion from "../components/FAQAccordion";
+import BookCta from "../components/BookCta";
 import { aboutHighlights } from "../data/company";
+import { aboutFaqs } from "../data/faq";
+import usePageMeta from "../hooks/usePageMeta";
 
 const journeySteps = [
   {
@@ -48,6 +53,11 @@ const featureCards = [
 ];
 
 export default function About() {
+  usePageMeta(
+    "About Us | Princeton Car Services",
+    "Princeton Car Services has been serving the Princeton area since 1996, providing reliable and professional transportation for local residents, business travelers, and visitors.",
+  );
+
   const journeyRef = useRef(null);
   const { scrollYProgress: journeyProgress } = useScroll({
     target: journeyRef,
@@ -231,6 +241,27 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+
+      {/* About FAQ */}
+      <section className="bg-neutral-50 py-12 sm:py-16 border-t border-neutral-200">
+        <div className="max-w-3xl mx-auto px-4 lg:px-8">
+          <Reveal>
+            <SectionHeading eyebrow="Questions" title="About Us FAQ" align="center" />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="mt-8">
+              <FAQAccordion items={aboutFaqs} />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Booking CTA */}
+      <BookCta
+        image="/assets/about/chauffeur-vehicle.jpg"
+        title="Ready to ride with us?"
+        subtitle="Experience the same reliable service Princeton has trusted since 1996."
+      />
     </>
   );
 }

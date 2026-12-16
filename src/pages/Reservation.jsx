@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertTriangle, CheckCircle2, ShieldCheck, ArrowRight, ArrowLeft, Check, Clock3, PhoneCall, BadgePercent } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ShieldCheck, ArrowRight, ArrowLeft, Check, Clock3, PhoneCall, BadgePercent, Quote, Car } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
 import Reveal from "../components/Reveal";
@@ -9,8 +9,15 @@ import VehiclePicker from "../components/VehiclePicker";
 import FAQAccordion from "../components/FAQAccordion";
 import { allPickupLocations } from "../data/locations";
 import { fleet } from "../data/fleet";
-import { contactInfo } from "../data/company";
+import { contactInfo, testimonials } from "../data/company";
 import { reservationFaqs } from "../data/faq";
+import usePageMeta from "../hooks/usePageMeta";
+
+const afterBookingSteps = [
+  { icon: CheckCircle2, title: "Confirmation", body: "Our team reviews your request and confirms pricing with you directly." },
+  { icon: Car, title: "Driver Assigned", body: "A professional chauffeur is assigned to your trip." },
+  { icon: Clock3, title: "Pickup Reminder", body: "We reach out before pickup to confirm your details." },
+];
 
 const trustPoints = [
   { icon: ShieldCheck, label: "Insured & Bonded" },
@@ -106,6 +113,11 @@ function daysUntil(dateStr) {
 }
 
 export default function Reservation() {
+  usePageMeta(
+    "Book a Ride | Princeton Car Services",
+    "Reserve your local, airport, or train station ride with Princeton Car Services online in minutes.",
+  );
+
   const [params] = useSearchParams();
   const [step, setStep] = useState("form"); // form | review | success
   const [form, setForm] = useState({
@@ -185,6 +197,19 @@ export default function Reservation() {
               </motion.div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* Trust quote, right before the form */}
+      <section className="bg-neutral-50 py-10 sm:py-12 border-b border-neutral-200">
+        <div className="max-w-2xl mx-auto px-4 lg:px-8 text-center">
+          <Reveal>
+            <Quote size={26} className="text-brand-red/40 mx-auto mb-3" />
+            <p className="text-neutral-700 text-base sm:text-lg leading-relaxed italic">
+              "{testimonials[0].quote}"
+            </p>
+            <p className="mt-3 text-sm font-semibold text-ink">{testimonials[0].author}</p>
+          </Reveal>
         </div>
       </section>
 
@@ -378,6 +403,35 @@ export default function Reservation() {
               <FAQAccordion items={reservationFaqs} />
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* After You Book */}
+      <section className="bg-charcoal py-12 sm:py-16 border-t border-hairline">
+        <div className="max-w-5xl mx-auto px-4 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="What's Next"
+              title="What Happens After You Book"
+              align="center"
+              dark
+            />
+          </Reveal>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {afterBookingSteps.map((step, i) => (
+              <Reveal key={step.title} delay={i * 0.08}>
+                <div className="h-full flex flex-col items-center text-center gap-3 bg-ink border border-hairline rounded-lg p-6">
+                  <span className="w-11 h-11 rounded-full bg-brand-red flex items-center justify-center shrink-0">
+                    <step.icon size={20} className="text-white" />
+                  </span>
+                  <h3 className="text-white font-semibold">
+                    {i + 1}. {step.title}
+                  </h3>
+                  <p className="text-neutral-400 text-sm leading-relaxed">{step.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </>

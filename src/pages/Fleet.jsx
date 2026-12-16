@@ -1,13 +1,18 @@
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Car, ShieldCheck, Navigation, Wrench, ArrowRight } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
 import FleetCard from "../components/FleetCard";
 import FAQAccordion from "../components/FAQAccordion";
+import BookCta from "../components/BookCta";
+import OdometerText from "../components/OdometerText";
 import Reveal from "../components/Reveal";
 import { fleet } from "../data/fleet";
 import { fleetFaqs } from "../data/faq";
+import { inTownRates } from "../data/rates";
+import usePageMeta from "../hooks/usePageMeta";
 
 const fleetStats = [
   { icon: Car, value: `${fleet.length}+`, label: "Vehicle Types" },
@@ -16,7 +21,21 @@ const fleetStats = [
   { icon: Wrench, value: "Daily", label: "Inspected & Cleaned" },
 ];
 
+const fleetCategories = ["All", ...new Set(fleet.map((v) => v.category))];
+
 export default function Fleet() {
+  usePageMeta(
+    "Our Fleet | Princeton Car Services",
+    "Browse our insured, bonded, and GPS-equipped fleet of sedans, SUVs, and passenger vans for every occasion.",
+  );
+
+  const [activeCategory, setActiveCategory] = useState("All");
+  const filteredFleet =
+    activeCategory === "All" ? fleet : fleet.filter((v) => v.category === activeCategory);
+
+  const statsRef = useRef(null);
+  const statsInView = useInView(statsRef, { once: true, margin: "-80px" });
+
   return (
     <>
       <PageHero
@@ -26,7 +45,7 @@ export default function Fleet() {
       />
 
       {/* Fleet at a glance */}
-      <section className="bg-charcoal py-8 sm:py-10">
+      <section ref={statsRef} className="bg-charcoal py-8 sm:py-10">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
           {fleetStats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 0.08}>
@@ -38,7 +57,11 @@ export default function Fleet() {
                 <div className="w-10 h-10 rounded-full bg-brand-red/15 flex items-center justify-center">
                   <stat.icon size={18} className="text-brand-red" />
                 </div>
-                <span className="text-white font-bold text-lg">{stat.value}</span>
+                <OdometerText
+                  text={stat.value}
+                  start={statsInView}
+                  className="text-white font-bold text-lg"
+                />
                 <span className="text-neutral-400 text-xs">{stat.label}</span>
               </motion.div>
             </Reveal>
@@ -46,6 +69,7 @@ export default function Fleet() {
         </div>
       </section>
 
+      {/* Vehicle Grid */}
       <section className="bg-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <Reveal>
@@ -57,8 +81,26 @@ export default function Fleet() {
             />
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {fleet.map((vehicle, i) => (
+          <Reveal delay={0.1}>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {fleetCategories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+                    activeCategory === cat
+                      ? "bg-brand-red border-brand-red text-white"
+                      : "border-neutral-300 text-neutral-600 hover:border-brand-red hover:text-brand-red"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </Reveal>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredFleet.map((vehicle, i) => (
               <Reveal key={vehicle.id} delay={i * 0.06}>
                 <FleetCard vehicle={vehicle} />
               </Reveal>
@@ -67,8 +109,43 @@ export default function Fleet() {
         </div>
       </section>
 
-      {/* Fleet FAQ */}
+      {/* Rates tie-in */}
       <section className="bg-neutral-50 py-12 sm:py-16 border-t border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Pricing"
+              title="What It Costs to Ride"
+              description="In-town hourly rates below — full pricing, including out-of-town and airport rates, is on the rates page."
+              align="center"
+            />
+          </Reveal>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {inTownRates.map((rate, i) => (
+              <Reveal key={rate.vehicle} delay={i * 0.08}>
+                <div className="h-full flex flex-col items-center text-center gap-1 bg-white border border-neutral-200 rounded-lg p-6 hover:border-brand-red/40 hover:shadow-lg hover:shadow-black/5 transition-colors">
+                  <span className="text-2xl font-bold text-ink">${rate.hourlyRate}</span>
+                  <span className="text-xs text-neutral-500 uppercase tracking-wide">per hour</span>
+                  <span className="mt-2 text-sm font-semibold text-neutral-700">{rate.vehicle}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.2}>
+            <div className="mt-8 text-center">
+              <Link
+                to="/rates"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-red hover:text-brand-red-dark transition-colors"
+              >
+                See Full Rates &amp; Pricing <ArrowRight size={15} />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Fleet FAQ */}
+      <section className="bg-white py-12 sm:py-16 border-t border-neutral-200">
         <div className="max-w-3xl mx-auto px-4 lg:px-8">
           <Reveal>
             <SectionHeading eyebrow="Questions" title="Choosing the Right Vehicle" align="center" />
@@ -81,28 +158,12 @@ export default function Fleet() {
         </div>
       </section>
 
-      <section className="relative bg-ink py-14 sm:py-16 overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="/assets/fleet/suburban.jpg" alt="" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/90 from-5% via-ink/55 via-35% to-transparent to-65%" />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white [text-shadow:_0_2px_14px_rgb(0_0_0_/_85%)]">
-              Found the right fit?
-            </h2>
-            <p className="mt-1 text-neutral-200 text-sm sm:text-base [text-shadow:_0_1px_10px_rgb(0_0_0_/_85%)]">
-              Reserve your vehicle for your next trip with Princeton Car Services.
-            </p>
-          </div>
-          <Link
-            to="/reservation"
-            className="shrink-0 inline-flex items-center gap-1.5 bg-brand-red hover:bg-brand-red-dark text-white text-sm font-semibold px-6 py-3 rounded-md transition-colors"
-          >
-            Book a Ride <ArrowRight size={15} />
-          </Link>
-        </div>
-      </section>
+      {/* Booking CTA */}
+      <BookCta
+        image="/assets/fleet/suburban.jpg"
+        title="Found the right fit?"
+        subtitle="Reserve your vehicle for your next trip with Princeton Car Services."
+      />
     </>
   );
 }

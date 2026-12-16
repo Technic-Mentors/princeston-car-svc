@@ -51,6 +51,36 @@ export const fleetFaqs = [
   },
 ];
 
+export const servicesFaqs = [
+  {
+    question: "How much luggage can you accommodate?",
+    answer: "Our sedans handle 2-3 standard bags comfortably, and our SUVs and vans fit much more — let us know your bag count when booking so we can confirm the right vehicle.",
+  },
+  {
+    question: "Do you charge extra for additional stops?",
+    answer: "Short additional stops along your route are usually fine — mention them when booking so we can account for the extra time and confirm any adjustment upfront.",
+  },
+  {
+    question: "Can I book a round trip with a return pickup?",
+    answer: "Yes — just include your return date and time in the reservation details, or call us and we'll set up both legs of your trip at once.",
+  },
+];
+
+export const aboutFaqs = [
+  {
+    question: "How long have you been serving Princeton?",
+    answer: "Princeton Car Services has been providing local transportation since 1996 — over 28 years of serving Princeton and the surrounding area.",
+  },
+  {
+    question: "Are you licensed and insured?",
+    answer: "Yes — every vehicle in our fleet is insured, bonded, and inspected, and our drivers are professional, experienced chauffeurs.",
+  },
+  {
+    question: "Do you offer corporate accounts?",
+    answer: "Yes — we set up corporate accounts for recurring local and long-distance trips, billed on your terms. Contact us to get one started.",
+  },
+];
+
 export const reservationFaqs = [
   {
     question: "How far in advance do I need to book?",

@@ -1,9 +1,15 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { Image, Car, LayoutGrid } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
 import Reveal from "../components/Reveal";
 import Lightbox from "../components/Lightbox";
 import HorizontalShowcase from "../components/HorizontalShowcase";
+import BookCta from "../components/BookCta";
+import OdometerText from "../components/OdometerText";
+import { fleet } from "../data/fleet";
+import usePageMeta from "../hooks/usePageMeta";
 
 const categories = ["All", "Fleet", "Airport Transfers", "Local Transportation", "Chauffeur Service"];
 
@@ -33,12 +39,26 @@ const showcaseImages = [
   { src: "/assets/fleet/sedan.jpg", alt: "Executive Sedan" },
 ];
 
+const galleryStats = [
+  { icon: Image, value: `${galleryImages.length}`, label: "Photos" },
+  { icon: Car, value: `${fleet.length}`, label: "Vehicles" },
+  { icon: LayoutGrid, value: `${categories.length - 1}`, label: "Categories" },
+];
+
 export default function Gallery() {
+  usePageMeta(
+    "Photo Gallery | Princeton Car Services",
+    "Browse photos of our fleet, airport transfers, local transportation, and chauffeur service.",
+  );
+
   const [activeCategory, setActiveCategory] = useState("All");
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const filtered =
     activeCategory === "All" ? galleryImages : galleryImages.filter((img) => img.category === activeCategory);
+
+  const statsRef = useRef(null);
+  const statsInView = useInView(statsRef, { once: true, margin: "-80px" });
 
   return (
     <>
@@ -50,6 +70,32 @@ export default function Gallery() {
 
       <HorizontalShowcase images={showcaseImages} />
 
+      {/* Gallery at a glance */}
+      <section ref={statsRef} className="bg-charcoal py-8 sm:py-10">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-3 gap-4">
+          {galleryStats.map((stat, i) => (
+            <Reveal key={stat.label} delay={i * 0.08}>
+              <motion.div
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="flex flex-col items-center text-center gap-2 py-3"
+              >
+                <div className="w-10 h-10 rounded-full bg-brand-red/15 flex items-center justify-center">
+                  <stat.icon size={18} className="text-brand-red" />
+                </div>
+                <OdometerText
+                  text={stat.value}
+                  start={statsInView}
+                  className="text-white font-bold text-lg"
+                />
+                <span className="text-neutral-400 text-xs">{stat.label}</span>
+              </motion.div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Photo Gallery */}
       <section className="bg-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 lg:px-8">
           <Reveal>
@@ -90,6 +136,13 @@ export default function Gallery() {
           </div>
         </div>
       </section>
+
+      {/* Booking CTA */}
+      <BookCta
+        image="/assets/fleet/suburban.jpg"
+        title="Like what you see?"
+        subtitle="Book one of these vehicles for your next ride with Princeton Car Services."
+      />
 
       <Lightbox
         images={filtered}

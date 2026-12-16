@@ -11,6 +11,7 @@ import {
   UsersRound,
   Car,
   MapPin,
+  Check,
 } from "lucide-react";
 import Hero from "../components/Hero";
 import BookingSearch from "../components/BookingSearch";
@@ -23,6 +24,8 @@ import OdometerText from "../components/OdometerText";
 import RatingGauge from "../components/RatingGauge";
 import Reveal from "../components/Reveal";
 import CircularScrollReveal from "../components/CircularScrollReveal";
+import BookCta from "../components/BookCta";
+import usePageMeta from "../hooks/usePageMeta";
 import { useSpotlight } from "../hooks/useSpotlight";
 import { services } from "../data/services";
 import { fleet } from "../data/fleet";
@@ -30,10 +33,25 @@ import { testimonials } from "../data/company";
 import { allPickupLocations } from "../data/locations";
 import { faqItems } from "../data/faq";
 
+const popularRoutes = [
+  { pickup: "Princeton, NJ", dropoff: "Newark" },
+  { pickup: "Princeton, NJ", dropoff: "JFK New York" },
+  { pickup: "Princeton, NJ", dropoff: "Philadelphia" },
+  { pickup: "Princeton, NJ", dropoff: "Princeton Junction" },
+];
+
 const howItWorks = [
   { title: "Book Your Ride" },
   { title: "We Confirm" },
   { title: "Enjoy the Ride" },
+];
+
+const comparisonRows = [
+  { label: "Pricing", us: "Transparent, fixed rates", them: "Surge pricing, can spike anytime" },
+  { label: "Driver", us: "Professional, vetted chauffeur", them: "Varies ride to ride" },
+  { label: "Airport Pickup", us: "Flight-tracked, no guesswork", them: "You track and coordinate yourself" },
+  { label: "Availability", us: "24/7 dedicated service", them: "Subject to driver availability" },
+  { label: "Vehicle", us: "Insured, bonded, inspected fleet", them: "Personal vehicle, condition varies" },
 ];
 
 const trustTimeline = [
@@ -69,6 +87,11 @@ const fleetMatch = {
 };
 
 export default function Home() {
+  usePageMeta(
+    "Princeton Car Services | Premium Local, Airport & Train Transportation",
+    "Reliable local, airport, and train station transportation in Princeton, NJ and Mercer County since 1996.",
+  );
+
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [testimonialPaused, setTestimonialPaused] = useState(false);
   const testimonial = testimonials[testimonialIndex];
@@ -144,6 +167,34 @@ export default function Home() {
             {services.map((service, i) => (
               <Reveal key={service.id} delay={i * 0.08} className="h-full">
                 <ServiceCard service={service} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Popular Routes */}
+      <section className="bg-neutral-50 py-10 sm:py-12 border-t border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+          <Reveal>
+            <SectionHeading eyebrow="Quick Book" title="Popular Routes" align="left" />
+          </Reveal>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            {popularRoutes.map((route, i) => (
+              <Reveal key={route.dropoff} delay={i * 0.06} className="h-full">
+                <Link
+                  to={`/reservation?pickup=${encodeURIComponent(route.pickup)}&dropoff=${encodeURIComponent(route.dropoff)}`}
+                  className="group h-full flex items-center justify-between gap-2 bg-white border border-neutral-200 rounded-lg px-4 py-3.5 hover:border-brand-red/40 hover:shadow-md transition-all"
+                >
+                  <span className="flex items-center gap-1.5 text-sm text-neutral-700">
+                    <MapPin size={14} className="text-brand-red shrink-0" />
+                    {route.pickup} <ArrowRight size={12} className="text-neutral-400 shrink-0" /> {route.dropoff}
+                  </span>
+                  <ArrowRight
+                    size={14}
+                    className="text-brand-red shrink-0 transition-transform group-hover:translate-x-1"
+                  />
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -651,6 +702,48 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Why Book Direct */}
+      <section className="bg-neutral-50 py-12 sm:py-14 border-t border-neutral-200">
+        <div className="max-w-4xl mx-auto px-4 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Why Book Direct"
+              title="Princeton Car Services vs. Rideshare Apps"
+              align="center"
+            />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="mt-8 overflow-x-auto rounded-lg border border-neutral-200 bg-white">
+              <table className="w-full text-sm min-w-[560px]">
+                <thead>
+                  <tr className="bg-neutral-100 text-left">
+                    <th className="px-4 py-3 font-semibold text-ink">What Matters</th>
+                    <th className="px-4 py-3 font-semibold text-brand-red">Princeton Car Services</th>
+                    <th className="px-4 py-3 font-semibold text-neutral-500">Rideshare Apps</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonRows.map((row) => (
+                    <tr key={row.label} className="border-t border-neutral-200">
+                      <td className="px-4 py-3 font-medium text-neutral-700 whitespace-nowrap">
+                        {row.label}
+                      </td>
+                      <td className="px-4 py-3 text-ink">
+                        <span className="flex items-center gap-2">
+                          <Check size={14} className="text-brand-red shrink-0" strokeWidth={3} />
+                          {row.us}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-neutral-500">{row.them}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Trusted by Our Customers + How It Works + FAQ */}
       <section
         {...trustSpotlight.handlers}
@@ -817,28 +910,10 @@ export default function Home() {
       </section>
 
       {/* Booking CTA */}
-      <section className="relative bg-ink py-12 sm:py-14 overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="/assets/locations/princeton-cityscape.jpg"
-            alt=""
-            className="w-full h-full object-cover"
-          />
-          {/* Darkened only behind the heading on the left — the photo stays clear on the right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/85 from-5% via-ink/50 via-35% to-transparent to-65% sm:to-70%" />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white [text-shadow:_0_2px_14px_rgb(0_0_0_/_85%)]">
-            Trusted by Thousands in Princeton Area
-          </h2>
-          <Link
-            to="/reservation"
-            className="shrink-0 inline-flex items-center gap-1.5 bg-brand-red hover:bg-brand-red-dark text-white text-sm font-semibold px-6 py-3 rounded-md transition-all hover:scale-[1.03] active:scale-95"
-          >
-            Book a Ride <ArrowRight size={15} />
-          </Link>
-        </div>
-      </section>
+      <BookCta
+        image="/assets/locations/princeton-cityscape.jpg"
+        title="Trusted by Thousands in Princeton Area"
+      />
     </>
   );
 }

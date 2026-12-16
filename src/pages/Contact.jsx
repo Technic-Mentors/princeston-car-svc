@@ -6,6 +6,7 @@ import SectionHeading from "../components/SectionHeading";
 import Reveal from "../components/Reveal";
 import HighlightCard from "../components/HighlightCard";
 import { contactInfo } from "../data/company";
+import usePageMeta from "../hooks/usePageMeta";
 
 const emptyForm = { name: "", email: "", message: "" };
 
@@ -16,6 +17,11 @@ const whyUs = [
 ];
 
 export default function Contact() {
+  usePageMeta(
+    "Contact Us | Princeton Car Services",
+    "Get in touch with Princeton Car Services for reservations, questions, or support.",
+  );
+
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);

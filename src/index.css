@@ -63,38 +63,6 @@ body {
   animation: fleet-marquee-scroll 32s linear infinite;
 }
 
-@keyframes hero-kenburns {
-  0% {
-    transform: scale(1);
-  }
-  100% {
-    transform: scale(1.08);
-  }
-}
-.animate-kenburns {
-  animation: hero-kenburns 9s ease-out infinite alternate;
-}
-
-@keyframes light-trail-sweep {
-  0% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.8;
-  }
-  85% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translateX(340%);
-    opacity: 0;
-  }
-}
-.animate-light-trail {
-  animation: light-trail-sweep 5.5s ease-in-out infinite;
-}
-
 @keyframes silhouette-crossfade-a {
   0%, 40% { opacity: 0.1; }
   50%, 90% { opacity: 0; }
@@ -115,8 +83,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-fleet-marquee,
-  .animate-kenburns,
-  .animate-light-trail,
   .animate-silhouette-a,
   .animate-silhouette-b {
     animation: none !important;

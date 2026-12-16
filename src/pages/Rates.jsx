@@ -1,11 +1,13 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Info, Search, DollarSign, Fuel, BadgeCheck } from "lucide-react";
+import { Info, Search, DollarSign, Fuel, BadgeCheck, ArrowRight } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
 import Reveal from "../components/Reveal";
 import FAQAccordion from "../components/FAQAccordion";
 import HighlightCard from "../components/HighlightCard";
+import BookCta from "../components/BookCta";
 import {
   inTownRates,
   outOfTownRates,
@@ -15,6 +17,8 @@ import {
 } from "../data/rates";
 import { allPickupLocations } from "../data/locations";
 import { ratesFaqs } from "../data/faq";
+import { fleet } from "../data/fleet";
+import usePageMeta from "../hooks/usePageMeta";
 
 const pricingPromises = [
   { icon: DollarSign, title: "No Hidden Fees", body: "The rate you're quoted is the rate you pay — no surprise add-ons." },
@@ -22,7 +26,19 @@ const pricingPromises = [
   { icon: BadgeCheck, title: "Fixed Airport Rates", body: "Popular airport routes are priced flat, so you know the cost before you ride." },
 ];
 
+// Maps each in-town rate tier to a representative vehicle from the fleet
+const rateVehicleMap = {
+  Sedan: fleet.find((v) => v.id === "sedan"),
+  "7 Passengers SUV": fleet.find((v) => v.id === "suburban"),
+  "15 Passengers Van": fleet.find((v) => v.id === "club-wagon"),
+};
+
 export default function Rates() {
+  usePageMeta(
+    "Rates & Pricing | Princeton Car Services",
+    "Transparent, competitive in-town hourly rates and out-of-town mileage pricing for Princeton Car Services.",
+  );
+
   const [lookup, setLookup] = useState({ pickup: "", dropoff: "", vehicle: "" });
   const [result, setResult] = useState(null);
 
@@ -54,6 +70,7 @@ export default function Rates() {
         </div>
       </section>
 
+      {/* Rate Tables & Airport Lookup */}
       <section className="bg-white py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-10">
           <div className="flex flex-col gap-10">
@@ -200,8 +217,51 @@ export default function Rates() {
         </div>
       </section>
 
-      {/* Billing FAQ */}
+      {/* Which vehicle fits each rate */}
       <section className="bg-neutral-50 py-12 sm:py-16 border-t border-neutral-200">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Vehicles"
+              title="Which Vehicle Fits Your Rate?"
+              align="center"
+            />
+          </Reveal>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {inTownRates.map((rate, i) => {
+              const vehicle = rateVehicleMap[rate.vehicle];
+              if (!vehicle) return null;
+              return (
+                <Reveal key={rate.vehicle} delay={i * 0.08}>
+                  <Link to="/fleet" className="group block">
+                    <div className="rounded-lg overflow-hidden border border-neutral-200 bg-white transition-colors duration-300 group-hover:border-brand-red/40">
+                      <div className="aspect-[700/257] overflow-hidden">
+                        <img
+                          src={vehicle.image}
+                          alt={vehicle.name}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-4 flex items-center justify-between gap-3 border-t border-neutral-200">
+                        <div>
+                          <h3 className="font-semibold text-ink">{rate.vehicle}</h3>
+                          <p className="text-xs text-neutral-500 mt-0.5">{vehicle.name}</p>
+                        </div>
+                        <span className="shrink-0 text-sm font-semibold text-brand-red">
+                          ${rate.hourlyRate}/hr
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Billing FAQ */}
+      <section className="bg-white py-12 sm:py-16 border-t border-neutral-200">
         <div className="max-w-3xl mx-auto px-4 lg:px-8">
           <Reveal>
             <SectionHeading eyebrow="Questions" title="Rates & Billing FAQ" align="center" />
@@ -213,6 +273,13 @@ export default function Rates() {
           </Reveal>
         </div>
       </section>
+
+      {/* Booking CTA */}
+      <BookCta
+        image="/assets/hero/reservation-hero.jpg"
+        title="Ready to lock in your rate?"
+        subtitle="Book your ride with Princeton Car Services and know the price upfront."
+      />
     </>
   );
 }
