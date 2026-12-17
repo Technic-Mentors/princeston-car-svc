@@ -43,7 +43,7 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   return (
-    <header className="sticky top-0 z-50 bg-ink/95 backdrop-blur border-b border-hairline">
+    <header className="sticky top-0 sm:top-11 z-40 bg-ink/95 backdrop-blur border-b border-hairline">
       <div className="max-w-7xl mx-auto px-4 lg:px-8 h-16 flex items-center justify-between gap-6">
         <Link to="/" className="flex items-center shrink-0" onClick={() => setMobileOpen(false)}>
           <img src={logo} alt="Princeton Car Services" className="h-10 w-auto" />

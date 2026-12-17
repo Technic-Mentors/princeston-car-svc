@@ -78,7 +78,7 @@ export default function Hero() {
         >
           <div className="flex items-center gap-2 mb-4">
             <span className="h-[2px] w-6 bg-brand-red shrink-0" />
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-brand-red [text-shadow:_0_1px_8px_rgb(0_0_0_/_80%)]">
+            <span className="text-xs font-bold tracking-[0.2em] uppercase text-white [text-shadow:_0_1px_8px_rgb(0_0_0_/_80%)]">
               Princeton Car Services
             </span>
           </div>
