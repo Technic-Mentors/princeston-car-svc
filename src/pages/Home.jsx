@@ -12,6 +12,7 @@ import {
   Car,
   MapPin,
   Check,
+  Minus,
 } from "lucide-react";
 import Hero from "../components/Hero";
 import BookingSearch from "../components/BookingSearch";
@@ -713,28 +714,42 @@ export default function Home() {
             />
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="mt-8 overflow-x-auto rounded-lg border border-neutral-200 bg-white">
-              <table className="w-full text-sm min-w-[560px]">
+            <div className="mt-8 overflow-hidden rounded-lg border border-neutral-200 bg-white">
+              <table className="w-full text-xs sm:text-sm">
                 <thead>
                   <tr className="bg-neutral-100 text-left">
-                    <th className="px-4 py-3 font-semibold text-ink">What Matters</th>
-                    <th className="px-4 py-3 font-semibold text-brand-red">Princeton Car Services</th>
-                    <th className="px-4 py-3 font-semibold text-neutral-500">Rideshare Apps</th>
+                    <th className="px-2.5 sm:px-4 py-3 font-semibold text-ink">What Matters</th>
+                    <th className="px-2.5 sm:px-4 py-3 font-semibold text-brand-red">
+                      <span className="sm:hidden">Us</span>
+                      <span className="hidden sm:inline">Princeton Car Services</span>
+                    </th>
+                    <th className="px-2.5 sm:px-4 py-3 font-semibold text-neutral-500">
+                      <span className="sm:hidden">Them</span>
+                      <span className="hidden sm:inline">Rideshare Apps</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {comparisonRows.map((row) => (
-                    <tr key={row.label} className="border-t border-neutral-200">
-                      <td className="px-4 py-3 font-medium text-neutral-700 whitespace-nowrap">
+                  {comparisonRows.map((row, i) => (
+                    <tr
+                      key={row.label}
+                      className={`border-t border-neutral-200 ${i % 2 === 1 ? "bg-neutral-50/60" : ""}`}
+                    >
+                      <td className="px-2.5 sm:px-4 py-3 font-medium text-neutral-700 align-top">
                         {row.label}
                       </td>
-                      <td className="px-4 py-3 text-ink">
-                        <span className="flex items-center gap-2">
-                          <Check size={14} className="text-brand-red shrink-0" strokeWidth={3} />
-                          {row.us}
+                      <td className="px-2.5 sm:px-4 py-3 text-ink bg-brand-red/5 align-top">
+                        <span className="flex items-start gap-1.5">
+                          <Check size={13} className="text-brand-red shrink-0 mt-0.5" strokeWidth={3} />
+                          <span>{row.us}</span>
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-neutral-500">{row.them}</td>
+                      <td className="px-2.5 sm:px-4 py-3 text-neutral-500 align-top">
+                        <span className="flex items-start gap-1.5">
+                          <Minus size={13} className="text-neutral-300 shrink-0 mt-0.5" strokeWidth={3} />
+                          <span>{row.them}</span>
+                        </span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

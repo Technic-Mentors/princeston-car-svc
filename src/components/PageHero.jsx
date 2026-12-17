@@ -37,9 +37,10 @@ export default function PageHero({ title, subtitle, image }) {
   return (
     <section ref={sectionRef} className="relative bg-ink overflow-hidden">
       <div className="absolute inset-0">
-        <img ref={imageRef} src={image} alt="" className="w-full h-full object-cover will-change-transform" />
-        {/* Darkened only behind the text column — the rest of the photo stays clear */}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/85 from-5% via-ink/55 via-30% to-transparent to-55%" />
+        <img ref={imageRef} src={image} alt="" className="w-full h-full object-cover object-center will-change-transform" />
+        {/* Mobile: full dark wash so text stays readable across the whole width.
+            sm+: darkened only behind the text column — the rest of the photo stays clear */}
+        <div className="absolute inset-0 bg-ink/55 sm:bg-gradient-to-r sm:from-ink/85 sm:from-5% sm:via-ink/55 sm:via-30% sm:to-transparent sm:to-55%" />
       </div>
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-20 sm:py-28 lg:py-32">
         <motion.h1

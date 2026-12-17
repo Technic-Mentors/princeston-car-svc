@@ -58,15 +58,16 @@ export default function Hero() {
             <img
               src={slide.src}
               alt={slide.alt}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-center"
               loading={i === 0 ? "eager" : "lazy"}
             />
           </motion.div>
         ))}
       </div>
 
-      {/* Darkened only behind the text column — the rest of the photo stays clear */}
-      <div className="absolute inset-0 bg-gradient-to-r from-ink/85 from-5% via-ink/55 via-35% to-transparent to-65% pointer-events-none" />
+      {/* Mobile only: full dark wash so text stays readable across the whole width.
+          sm+: no overlay — the photo stays clear, text relies on its own shadow. */}
+      <div className="absolute inset-0 bg-ink/60 sm:bg-transparent pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-16 sm:py-20 lg:py-24">
         <motion.div
