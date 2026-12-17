@@ -132,6 +132,12 @@ export default function Reservation() {
 
   function update(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
   }
 
   function validate() {

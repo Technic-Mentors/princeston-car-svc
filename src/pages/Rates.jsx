@@ -105,14 +105,15 @@ export default function Rates() {
 
             <Reveal delay={0.1}>
               <SectionHeading eyebrow="Out of Town" title="Out-of-Town Rates (Per Mile)" />
-              <div className="mt-5 overflow-x-auto rounded-lg border border-neutral-200">
-                <table className="w-full text-sm min-w-[560px]">
+              <div className="mt-5 overflow-hidden rounded-lg border border-neutral-200">
+                <table className="w-full text-[11px] sm:text-sm">
                   <thead>
                     <tr className="bg-neutral-50 text-left">
-                      <th className="px-4 py-3 font-semibold text-ink">Vehicle</th>
+                      <th className="px-1.5 sm:px-4 py-2.5 sm:py-3 font-semibold text-ink">Vehicle</th>
                       {outOfTownRateColumns.map((col) => (
-                        <th key={col.key} className="px-3 py-3 font-semibold text-ink text-right whitespace-nowrap">
-                          {col.label}
+                        <th key={col.key} className="px-1 sm:px-3 py-2.5 sm:py-3 font-semibold text-ink text-right">
+                          <span className="sm:hidden">{col.shortLabel}</span>
+                          <span className="hidden sm:inline whitespace-nowrap">{col.label}</span>
                         </th>
                       ))}
                     </tr>
@@ -125,9 +126,12 @@ export default function Rates() {
                         transition={{ duration: 0.15 }}
                         className="border-t border-neutral-200"
                       >
-                        <td className="px-4 py-3 text-neutral-700 whitespace-nowrap">{row.vehicle}</td>
+                        <td className="px-1.5 sm:px-4 py-2.5 sm:py-3 text-neutral-700">{row.vehicle}</td>
                         {outOfTownRateColumns.map((col) => (
-                          <td key={col.key} className="px-3 py-3 text-right font-semibold text-brand-red">
+                          <td
+                            key={col.key}
+                            className="px-1 sm:px-3 py-2.5 sm:py-3 text-right font-semibold text-brand-red whitespace-nowrap"
+                          >
                             ${row[col.key].toFixed(2)}
                           </td>
                         ))}

@@ -12,11 +12,11 @@ export const outOfTownRates = [
 ];
 
 export const outOfTownRateColumns = [
-  { key: "under5", label: "Under 5 Miles" },
-  { key: "upTo15", label: "Up to 15 Miles" },
-  { key: "upTo25", label: "Up to 25 Miles" },
-  { key: "upTo50", label: "Up to 50 Miles" },
-  { key: "over50", label: "Over 50 Miles" },
+  { key: "under5", label: "Under 5 Miles", shortLabel: "<5 mi" },
+  { key: "upTo15", label: "Up to 15 Miles", shortLabel: "≤15 mi" },
+  { key: "upTo25", label: "Up to 25 Miles", shortLabel: "≤25 mi" },
+  { key: "upTo50", label: "Up to 50 Miles", shortLabel: "≤50 mi" },
+  { key: "over50", label: "Over 50 Miles", shortLabel: ">50 mi" },
 ];
 
 export const ratesNotice = "Toll, Parking, Taxes and Gratuity are excluded.";
