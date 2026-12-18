@@ -65,9 +65,7 @@ export default function Hero() {
         ))}
       </div>
 
-      {/* Mobile only: full dark wash so text stays readable across the whole width.
-          sm+: no overlay — the photo stays clear, text relies on its own shadow. */}
-      <div className="absolute inset-0 bg-ink/60 sm:bg-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-ink/60 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-16 sm:py-20 lg:py-24">
         <motion.div
@@ -76,9 +74,8 @@ export default function Hero() {
           transition={{ duration: 0.55, ease: "easeOut" }}
           className="max-w-xl"
         >
-          <div className="flex items-center gap-2 mb-4">
-            <span className="h-[2px] w-6 bg-brand-red shrink-0" />
-            <span className="text-xs font-bold tracking-[0.2em] uppercase text-white [text-shadow:_0_1px_8px_rgb(0_0_0_/_80%)]">
+          <div className="mb-5">
+            <span className="inline-flex max-w-full items-center rounded-full bg-brand-red px-4 py-2 sm:px-6 sm:py-3 text-base sm:text-2xl lg:text-3xl font-extrabold tracking-wide uppercase text-white shadow-lg shadow-brand-red/30">
               Princeton Car Services
             </span>
           </div>

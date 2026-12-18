@@ -15,7 +15,8 @@ export default function MainLayout() {
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return;
+    const mobileViewport = window.matchMedia("(max-width: 767px)").matches;
+    if (reducedMotion || mobileViewport) return;
 
     const lenis = new Lenis({
       duration: 1.1,
@@ -52,8 +53,10 @@ export default function MainLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      <TopBar />
-      <Navbar />
+      <div className="sticky top-0 z-50">
+        <TopBar />
+        <Navbar />
+      </div>
       <main className="flex-1">
         <Outlet />
       </main>

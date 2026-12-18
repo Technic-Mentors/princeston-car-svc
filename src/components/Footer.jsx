@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, ChevronRight, Heart, ArrowUp } from "lucide-react";
+import { Phone, Mail, MapPin, ChevronRight, Heart, ArrowUp, ExternalLink } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "./SocialIcons";
 import logo from "../assets/brand/logo.png";
 import { contactInfo } from "../data/company";
@@ -49,7 +49,7 @@ export default function Footer() {
         />
       </svg>
 
-      <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-6 grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-6 grid grid-cols-2 md:grid-cols-5 gap-6">
         <div className="col-span-2 md:col-span-1">
           <img src={logo} alt="Princeton Car Services" className="h-9 w-auto mb-2" />
           <p className="text-sm mb-0.5">Your Local Transportation Partner</p>
@@ -129,6 +129,26 @@ export default function Footer() {
             </a>
             <a href={contactInfo.social.linkedin} aria-label="LinkedIn" className="hover:text-brand-red transition-colors">
               <LinkedinIcon size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div className="col-span-2 md:col-span-1">
+          <h3 className="text-white font-semibold text-sm mb-2">Find Us</h3>
+          <div className="relative h-36 sm:h-40 overflow-hidden rounded-lg border border-hairline">
+            <iframe
+              title="Princeton Car Services map"
+              src={`https://www.google.com/maps?q=${encodeURIComponent(contactInfo.city)}&output=embed`}
+              className="absolute inset-0 h-full w-full border-0"
+              loading="lazy"
+            />
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactInfo.city)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute left-2 top-2 inline-flex items-center gap-1 rounded bg-white px-2.5 py-1.5 text-xs font-semibold text-blue-600 shadow hover:text-brand-red"
+            >
+              Maps <ExternalLink size={13} />
             </a>
           </div>
         </div>

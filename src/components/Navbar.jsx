@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { NavLink, Link, useNavigate } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { NavLink, Link } from "react-router-dom";
+import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import logo from "../assets/brand/logo.png";
+import { contactInfo } from "../data/company";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -40,16 +41,15 @@ function NavUnderline({ isActive }) {
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const navigate = useNavigate();
 
   return (
-    <header className="sticky top-0 sm:top-11 z-40 bg-ink/95 backdrop-blur border-b border-hairline">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8 h-16 flex items-center justify-between gap-6">
+    <header className="bg-white lg:bg-ink/95 backdrop-blur border-b border-neutral-200 lg:border-hairline">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 h-20 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
         <Link to="/" className="flex items-center shrink-0" onClick={() => setMobileOpen(false)}>
-          <img src={logo} alt="Princeton Car Services" className="h-10 w-auto" />
+          <img src={logo} alt="Princeton Car Services" className="h-12 w-[96px] object-contain sm:h-10 sm:w-auto" />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden lg:flex lg:ml-6 lg:mr-auto items-center gap-5 xl:gap-6">
           {navLinks.map((link) =>
             link.children ? (
               <div
@@ -106,21 +106,38 @@ export default function Navbar() {
           )}
         </nav>
 
-        <div className="hidden lg:block">
-          <button
-            onClick={() => navigate("/reservation")}
-            className="inline-flex items-center gap-1.5 bg-brand-red hover:bg-brand-red-dark text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors"
-          >
-            Book a Ride &rarr;
-          </button>
+        <div className="hidden lg:flex flex-row items-center gap-1 xl:gap-3">
+          {contactInfo.phones.map((phone) => (
+            <a
+              key={phone}
+              href={`tel:${phone.replace(/[^0-9]/g, "")}`}
+              className="flex items-center gap-1.5 whitespace-nowrap text-brand-red font-extrabold text-xl lg:text-3xl xl:text-4xl 2xl:text-5xl leading-tight hover:text-brand-red-light transition-colors"
+            >
+              <Phone size={20} className="shrink-0 lg:h-6 lg:w-6 xl:h-7 xl:w-7 2xl:h-8 2xl:w-8" />
+              {phone}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex lg:hidden flex-col items-center gap-0.5">
+          {contactInfo.phones.map((phone) => (
+            <a
+              key={phone}
+              href={`tel:${phone.replace(/[^0-9]/g, "")}`}
+              className="flex items-center gap-1 whitespace-nowrap text-brand-red text-sm font-extrabold leading-tight"
+            >
+              <Phone size={14} className="shrink-0" />
+              {phone.replace(/^(\d{3})-(\d{3})-(\d{4})$/, "($1) $2-$3")}
+            </a>
+          ))}
         </div>
 
         <button
-          className="lg:hidden text-white"
+          className="lg:hidden shrink-0 rounded-full bg-neutral-100 p-2 text-ink hover:bg-neutral-200 transition-colors"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label="Toggle menu"
         >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
@@ -131,7 +148,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-hidden border-t border-hairline bg-ink"
+            className="lg:hidden overflow-hidden border-t border-neutral-200 bg-white"
           >
             <div className="px-4 py-4 flex flex-col gap-1">
               {navLinks.map((link) => (
@@ -140,7 +157,7 @@ export default function Navbar() {
                     to={link.to}
                     end={link.to === "/"}
                     onClick={() => setMobileOpen(false)}
-                    className="block py-2.5 text-sm font-medium text-neutral-200 hover:text-brand-red"
+                    className="block py-2.5 text-sm font-medium text-ink hover:text-brand-red"
                   >
                     {link.label}
                   </NavLink>
@@ -151,7 +168,7 @@ export default function Navbar() {
                           key={child.label}
                           to={child.to}
                           onClick={() => setMobileOpen(false)}
-                          className="py-2 text-sm text-neutral-400 hover:text-brand-red"
+                          className="py-2 text-sm text-neutral-600 hover:text-brand-red"
                         >
                           {child.label}
                         </Link>

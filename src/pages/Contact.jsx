@@ -59,7 +59,7 @@ export default function Contact() {
 
       <section className="bg-neutral-50 py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-8 items-stretch">
-          <Reveal className="h-full">
+          <div className="h-full">
             <div className="h-full flex flex-col rounded-lg overflow-hidden border border-neutral-200 bg-white">
               <CardHeader eyebrow="Get in Touch" title="Visit, Call, or Message Us" />
               <div className="flex-1 flex flex-col">
@@ -78,26 +78,28 @@ export default function Contact() {
                   <InfoRow icon={Clock} category="Hours" value={contactInfo.hours} />
                 </div>
 
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.15 }}
-                  className="flex-1 min-h-[180px] relative"
-                >
+                <div className="relative h-64 sm:h-72 shrink-0">
                   <iframe
                     title="Princeton Car Services location map"
                     src={`https://www.google.com/maps?q=${encodeURIComponent(contactInfo.city)}&output=embed`}
-                    className="w-full h-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
+                    className="absolute inset-0 h-full w-full border-0"
+                    loading="eager"
+                    allowFullScreen
                   />
-                </motion.div>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactInfo.city)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute right-3 top-3 rounded bg-white px-3 py-1.5 text-xs font-semibold text-ink shadow hover:text-brand-red"
+                  >
+                    Open in Maps
+                  </a>
+                </div>
               </div>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.1} className="h-full">
+          <div className="h-full">
             <div className="h-full flex flex-col rounded-lg overflow-hidden border border-neutral-200 bg-white">
               <CardHeader eyebrow="Send a Message" title="We'll Reply Within One Business Day" />
               <div className="flex-1 flex flex-col p-6">
@@ -167,7 +169,7 @@ export default function Contact() {
                 </p>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
