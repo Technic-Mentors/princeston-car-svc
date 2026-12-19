@@ -46,7 +46,11 @@ export default function Navbar() {
     <header className="bg-white lg:bg-ink/95 backdrop-blur border-b border-neutral-200 lg:border-hairline">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 h-20 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
         <Link to="/" className="flex items-center shrink-0" onClick={() => setMobileOpen(false)}>
-          <img src={logo} alt="Princeton Car Services" className="h-12 w-[96px] object-contain sm:h-10 sm:w-auto" />
+          <img
+            src={logo}
+            alt="Princeton Car Services"
+            className="h-12 w-[112px] object-contain min-[360px]:w-[150px] sm:h-10 sm:w-auto xl:h-auto xl:w-[190px]"
+          />
         </Link>
 
         <nav className="hidden lg:flex lg:ml-6 lg:mr-auto items-center gap-5 xl:gap-6">

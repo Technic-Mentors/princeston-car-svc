@@ -7,11 +7,20 @@ import SectionHeading from "../components/SectionHeading";
 import Reveal from "../components/Reveal";
 import VehiclePicker from "../components/VehiclePicker";
 import FAQAccordion from "../components/FAQAccordion";
-import { allPickupLocations } from "../data/locations";
-import { fleet } from "../data/fleet";
+import { airportLocations, allPickupLocations } from "../data/locations";
+import { fleet, maxPassengerCapacity } from "../data/fleet";
 import { contactInfo, testimonials } from "../data/company";
 import { reservationFaqs } from "../data/faq";
 import usePageMeta from "../hooks/usePageMeta";
+import {
+  isValidEmail,
+  isValidLuggageDescription,
+  isValidName,
+  isValidPhoneNumber,
+  sanitizeName,
+  sanitizeFlightNumber,
+  sanitizePhoneNumber,
+} from "../utils/formValidation";
 
 const afterBookingSteps = [
   { icon: CheckCircle2, title: "Confirmation", body: "Our team reviews your request and confirms pricing with you directly." },
@@ -94,6 +103,8 @@ const emptyForm = {
   pickupTime: "",
   pickupLocation: "",
   dropoffLocation: "",
+  airline: "",
+  flightNumber: "",
   vehicleType: "",
   passengers: "1",
   luggage: "",
@@ -129,13 +140,17 @@ export default function Reservation() {
     passengers: params.get("passengers") || "1",
   });
   const [errors, setErrors] = useState({});
+  const isAirportBooking =
+    airportLocations.includes(form.pickupLocation) ||
+    airportLocations.includes(form.dropoffLocation);
 
   function update(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => {
-      if (!prev[field]) return prev;
+      const fieldsToClear = field === "passengers" ? ["passengers", "vehicleType"] : [field];
+      if (!fieldsToClear.some((key) => prev[key])) return prev;
       const next = { ...prev };
-      delete next[field];
+      fieldsToClear.forEach((key) => delete next[key]);
       return next;
     });
   }
@@ -143,13 +158,16 @@ export default function Reservation() {
   function validate() {
     const next = {};
     if (!form.firstName.trim()) next.firstName = "First name is required.";
+    else if (!isValidName(form.firstName)) next.firstName = "Use letters, spaces, hyphens, or apostrophes only.";
     if (!form.lastName.trim()) next.lastName = "Last name is required.";
+    else if (!isValidName(form.lastName)) next.lastName = "Use letters, spaces, hyphens, or apostrophes only.";
     if (!form.email.trim()) {
       next.email = "Email is required.";
-    } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+    } else if (!isValidEmail(form.email)) {
       next.email = "Enter a valid email address.";
     }
     if (!form.phone.trim()) next.phone = "Mobile phone is required.";
+    else if (!isValidPhoneNumber(form.phone)) next.phone = "Enter 10–15 digits only.";
     if (!form.pickupDate) {
       next.pickupDate = "Pickup date is required.";
     } else if (daysUntil(form.pickupDate) < MIN_ADVANCE_DAYS) {
@@ -158,8 +176,29 @@ export default function Reservation() {
     if (!form.pickupTime) next.pickupTime = "Pickup time is required.";
     if (!form.pickupLocation) next.pickupLocation = "Pickup location is required.";
     if (!form.dropoffLocation) next.dropoffLocation = "Drop-off location is required.";
+    if (
+      isAirportBooking &&
+      form.flightNumber.trim() &&
+      !/^[A-Z0-9](?:[A-Z0-9 -]*[A-Z0-9])?$/.test(form.flightNumber.trim())
+    ) {
+      next.flightNumber = "Enter a valid flight number using letters and numbers.";
+    }
     if (!form.vehicleType) next.vehicleType = "Please select a vehicle type.";
-    if (!form.passengers || Number(form.passengers) < 1) next.passengers = "Number of passengers is required.";
+    const passengerCount = Number(form.passengers);
+    if (!form.passengers || !Number.isInteger(passengerCount) || passengerCount < 1 || passengerCount > maxPassengerCapacity) {
+      next.passengers = `Enter a whole number between 1 and ${maxPassengerCapacity}. Call us for larger groups.`;
+    }
+    const selectedVehicle = fleet.find((vehicle) => vehicle.name === form.vehicleType);
+    if (
+      selectedVehicle &&
+      Number.isInteger(passengerCount) &&
+      passengerCount > selectedVehicle.passengerCapacity
+    ) {
+      next.vehicleType = `${selectedVehicle.name} accommodates up to ${selectedVehicle.passengerCapacity} passengers. Choose a larger vehicle.`;
+    }
+    if (!isValidLuggageDescription(form.luggage)) {
+      next.luggage = "Use letters, numbers, and common punctuation only.";
+    }
 
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -214,7 +253,9 @@ export default function Reservation() {
             <p className="text-neutral-700 text-base sm:text-lg leading-relaxed italic">
               "{testimonials[0].quote}"
             </p>
-            <p className="mt-3 text-sm font-semibold text-ink">{testimonials[0].author}</p>
+            <div className="mt-4 flex items-center justify-center gap-2">
+              <span className="text-sm font-semibold text-ink">{testimonials[0].author}</span>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -268,10 +309,10 @@ export default function Reservation() {
                 transition={{ duration: 0.3 }}
                 onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <TextField label="First Name" required value={form.firstName} onChange={(v) => update("firstName", v)} error={errors.firstName} />
-                  <TextField label="Last Name" required value={form.lastName} onChange={(v) => update("lastName", v)} error={errors.lastName} />
-                  <TextField label="Email" type="email" required value={form.email} onChange={(v) => update("email", v)} error={errors.email} />
-                  <TextField label="Mobile Phone" type="tel" required value={form.phone} onChange={(v) => update("phone", v)} error={errors.phone} />
+                  <TextField label="First Name" required autoComplete="given-name" maxLength={60} value={form.firstName} onChange={(v) => update("firstName", sanitizeName(v))} error={errors.firstName} />
+                  <TextField label="Last Name" required autoComplete="family-name" maxLength={60} value={form.lastName} onChange={(v) => update("lastName", sanitizeName(v))} error={errors.lastName} />
+                  <TextField label="Email" type="email" required autoComplete="email" maxLength={254} value={form.email} onChange={(v) => update("email", v)} error={errors.email} />
+                  <TextField label="Mobile Phone (digits only)" type="tel" inputMode="numeric" pattern="[0-9]{10,15}" autoComplete="tel" maxLength={15} placeholder="10–15 digits" required value={form.phone} onChange={(v) => update("phone", sanitizePhoneNumber(v))} error={errors.phone} />
                   <TextField
                     label="Pickup Date"
                     type="date"
@@ -298,11 +339,32 @@ export default function Reservation() {
                     options={allPickupLocations}
                     error={errors.dropoffLocation}
                   />
+                  {isAirportBooking && (
+                    <>
+                      <TextField
+                        label="Airline (optional)"
+                        maxLength={60}
+                        placeholder="e.g. United Airlines"
+                        value={form.airline}
+                        onChange={(v) => update("airline", v)}
+                        error={errors.airline}
+                      />
+                      <TextField
+                        label="Flight Number (optional)"
+                        maxLength={12}
+                        placeholder="e.g. UA1234"
+                        value={form.flightNumber}
+                        onChange={(v) => update("flightNumber", sanitizeFlightNumber(v))}
+                        error={errors.flightNumber}
+                      />
+                    </>
+                  )}
                   <TextField
                     label="Number of Passengers"
                     type="number"
                     min="1"
-                    max="20"
+                    max={maxPassengerCapacity}
+                    step="1"
                     required
                     value={form.passengers}
                     onChange={(v) => update("passengers", v)}
@@ -311,8 +373,10 @@ export default function Reservation() {
                   <TextField
                     label="Luggage Information"
                     placeholder="e.g. 2 suitcases, 1 carry-on"
+                    maxLength={120}
                     value={form.luggage}
                     onChange={(v) => update("luggage", v)}
+                    error={errors.luggage}
                   />
                 </div>
 
@@ -321,6 +385,7 @@ export default function Reservation() {
                   value={form.vehicleType}
                   onChange={(v) => update("vehicleType", v)}
                   error={errors.vehicleType}
+                  passengerCount={Number(form.passengers)}
                 />
 
                 <button
@@ -349,6 +414,12 @@ export default function Reservation() {
                   <ReviewRow label="Pickup" value={`${form.pickupDate} at ${form.pickupTime}`} />
                   <ReviewRow label="Pickup Location" value={form.pickupLocation} />
                   <ReviewRow label="Drop-off Location" value={form.dropoffLocation} />
+                  {isAirportBooking && (
+                    <>
+                      <ReviewRow label="Airline" value={form.airline || "Not provided"} />
+                      <ReviewRow label="Flight Number" value={form.flightNumber || "Not provided"} />
+                    </>
+                  )}
                   <ReviewRow label="Vehicle Type" value={form.vehicleType} />
                   <ReviewRow label="Passengers" value={form.passengers} />
                   <ReviewRow label="Luggage" value={form.luggage || "—"} />

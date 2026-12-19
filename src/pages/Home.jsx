@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useInView, useScroll, useTransform } from "framer-motion";
 import {
-  ChevronLeft,
-  ChevronRight,
   ArrowRight,
   Briefcase,
   Users,
@@ -22,15 +20,14 @@ import FleetCarousel from "../components/FleetCarousel";
 import MarqueeStrip from "../components/MarqueeStrip";
 import FAQAccordion from "../components/FAQAccordion";
 import OdometerText from "../components/OdometerText";
-import RatingGauge from "../components/RatingGauge";
 import Reveal from "../components/Reveal";
 import CircularScrollReveal from "../components/CircularScrollReveal";
 import BookCta from "../components/BookCta";
+import HomeTestimonials from "../components/HomeTestimonials";
 import usePageMeta from "../hooks/usePageMeta";
 import { useSpotlight } from "../hooks/useSpotlight";
 import { services } from "../data/services";
-import { fleet } from "../data/fleet";
-import { testimonials } from "../data/company";
+import { fleet, maxPassengerCapacity } from "../data/fleet";
 import { allPickupLocations } from "../data/locations";
 import { faqItems } from "../data/faq";
 
@@ -76,26 +73,12 @@ const occasions = [
   { icon: UsersRound, title: "Group Transportation" },
 ];
 
-// "Meet the Fleet" finder — simple, honest matching by passenger count only
-// (no invented capacity specs), used purely as an engaging self-selection aid.
-const fleetMatch = {
-  sedan: (p) => p === 1,
-  toyota: (p) => p === 2,
-  "escape-hybrid": (p) => p >= 3 && p <= 4,
-  mkt: (p) => p >= 5 && p <= 6,
-  suburban: (p) => p >= 7 && p <= 9,
-  "club-wagon": (p) => p >= 10,
-};
-
 export default function Home() {
   usePageMeta(
     "Princeton Car Services | Premium Local, Airport & Train Transportation",
     "Reliable local, airport, and train station transportation in Princeton, NJ and Mercer County since 1996.",
   );
 
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
-  const [testimonialPaused, setTestimonialPaused] = useState(false);
-  const testimonial = testimonials[testimonialIndex];
   const navigate = useNavigate();
 
   const aboutYearRef = useRef(null);
@@ -108,24 +91,18 @@ export default function Home() {
 
   // "Meet the Fleet" finder
   const [finderPassengers, setFinderPassengers] = useState(2);
-  const matchedVehicle = fleet.find((v) => fleetMatch[v.id]?.(finderPassengers)) || fleet[0];
+  const matchingVehicles = fleet
+    .filter((vehicle) => vehicle.passengerCapacity >= finderPassengers)
+    .sort((a, b) => a.passengerCapacity - b.passengerCapacity);
+  const preferredVehicle = finderPassengers === 1 ? "sedan" : "toyota";
+  const matchedVehicle =
+    matchingVehicles.find((vehicle) => vehicle.id === preferredVehicle) ||
+    matchingVehicles[0] ||
+    fleet[0];
 
   const fleetSpotlight = useSpotlight();
   const aboutSpotlight = useSpotlight();
   const trustSpotlight = useSpotlight();
-
-  function prevTestimonial() {
-    setTestimonialIndex((i) => (i - 1 + testimonials.length) % testimonials.length);
-  }
-  function nextTestimonial() {
-    setTestimonialIndex((i) => (i + 1) % testimonials.length);
-  }
-
-  useEffect(() => {
-    if (testimonialPaused) return;
-    const timer = setInterval(nextTestimonial, 3800);
-    return () => clearInterval(timer);
-  }, [testimonialPaused]);
 
   // How It Works — the numbered badges and connecting arrows progressively
   // highlight in brand red as the user scrolls through the card, instead of
@@ -510,7 +487,7 @@ export default function Home() {
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-ink mb-2">Meet the Fleet</h2>
               <p className="text-neutral-600 text-sm sm:text-base mb-5">
-                Tell us how many are riding, and we'll point you to the right vehicle.
+                Tell us how many are riding, and we'll suggest a vehicle. Capacities are approximate; share your luggage details when booking.
               </p>
 
               <div className="mt-auto bg-charcoal border border-hairline rounded-lg p-6 flex-1 flex flex-col items-center justify-center">
@@ -521,7 +498,7 @@ export default function Home() {
                   <input
                     type="range"
                     min="1"
-                    max="14"
+                    max={maxPassengerCapacity}
                     value={finderPassengers}
                     onChange={(e) => setFinderPassengers(Number(e.target.value))}
                     className="w-full mt-2 accent-brand-red"
@@ -553,6 +530,9 @@ export default function Home() {
                       </p>
                       <h3 className="text-white font-bold text-lg">{matchedVehicle.name}</h3>
                       <p className="text-neutral-400 text-sm mb-3">{matchedVehicle.category}</p>
+                      <p className="text-neutral-300 text-xs mb-3">
+                        Up to {matchedVehicle.passengerCapacity} passengers · {matchedVehicle.luggageCapacity}
+                      </p>
                       <Link
                         to="/reservation"
                         className="inline-flex items-center gap-1.5 bg-brand-red hover:bg-brand-red-dark text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-all hover:scale-[1.03] active:scale-95"
@@ -759,7 +739,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trusted by Our Customers + How It Works + FAQ */}
+      <HomeTestimonials />
+
+      {/* How It Works + FAQ */}
       <section
         {...trustSpotlight.handlers}
         className="relative bg-charcoal py-12 sm:py-14 border-t border-hairline overflow-hidden"
@@ -769,99 +751,7 @@ export default function Home() {
           className="absolute inset-0 pointer-events-none transition-opacity duration-300"
           style={trustSpotlight.style}
         />
-        <div className="relative max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-[0.9fr_1.3fr_0.9fr] gap-6 items-stretch">
-          {/* Testimonials — styled like a boarding pass / ticket stub */}
-          <Reveal className="h-full">
-            <div
-              onMouseEnter={() => setTestimonialPaused(true)}
-              onMouseLeave={() => setTestimonialPaused(false)}
-              className="relative rounded-lg overflow-hidden border border-hairline h-full min-h-[260px]"
-            >
-              <div className="absolute inset-0">
-                <img
-                  src="/assets/about/chauffeur-vehicle.jpg"
-                  alt=""
-                  className="w-full h-full object-cover opacity-25"
-                />
-                <div className="absolute inset-0 bg-ink/80" />
-              </div>
-              {/* Ticket-stub notches */}
-              <span className="absolute -left-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-charcoal z-10" />
-              <span className="absolute -right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-charcoal z-10" />
-              <div className="relative p-5 sm:p-6 flex flex-col h-full">
-                <div className="flex items-center justify-between mb-3 pb-3 border-b border-dashed border-white/20">
-                  <span className="text-[10px] font-semibold tracking-[0.15em] uppercase text-brand-red">
-                    Passenger Review
-                  </span>
-                  <RatingGauge rating={4.9} size={44} />
-                </div>
-
-                <div className="flex-1 flex items-center gap-2">
-                  <button
-                    onClick={prevTestimonial}
-                    aria-label="Previous testimonial"
-                    className="shrink-0 w-7 h-7 rounded-full border border-hairline text-neutral-300 hover:text-white hover:border-brand-red flex items-center justify-center transition-colors"
-                  >
-                    <ChevronLeft size={14} />
-                  </button>
-                  <div className="flex-1 min-h-[80px] overflow-hidden">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={testimonialIndex}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                      >
-                        <p className="text-neutral-200 text-xs leading-relaxed">
-                          "{testimonial.quote}"
-                        </p>
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                  <button
-                    onClick={nextTestimonial}
-                    aria-label="Next testimonial"
-                    className="shrink-0 w-7 h-7 rounded-full border border-hairline text-neutral-300 hover:text-white hover:border-brand-red flex items-center justify-center transition-colors"
-                  >
-                    <ChevronRight size={14} />
-                  </button>
-                </div>
-
-                <div className="flex items-center justify-center gap-1.5 my-3">
-                  {testimonials.map((t, i) => (
-                    <button
-                      key={t.author}
-                      onClick={() => setTestimonialIndex(i)}
-                      aria-label={`Show testimonial ${i + 1}`}
-                      className={`h-1.5 rounded-full transition-all ${
-                        i === testimonialIndex ? "w-5 bg-brand-red" : "w-1.5 bg-neutral-600"
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                <div className="pt-3 border-t border-dashed border-white/20 flex items-center justify-between">
-                  <AnimatePresence mode="wait">
-                    <motion.p
-                      key={testimonialIndex}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="text-white text-xs font-semibold"
-                    >
-                      {testimonial.author}
-                    </motion.p>
-                  </AnimatePresence>
-                  <span className="text-[9px] text-neutral-400 uppercase tracking-wide">
-                    Verified Ride
-                  </span>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
+        <div className="relative max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-1 lg:grid-cols-[1.3fr_0.9fr] gap-6 items-stretch">
           {/* How It Works — compact horizontal */}
           <Reveal delay={0.1} className="h-full">
             <div className="bg-ink border border-hairline rounded-lg p-5 sm:p-6 h-full flex flex-col">

@@ -7,6 +7,7 @@ import Reveal from "../components/Reveal";
 import HighlightCard from "../components/HighlightCard";
 import { contactInfo } from "../data/company";
 import usePageMeta from "../hooks/usePageMeta";
+import { isValidEmail, isValidName, sanitizeName } from "../utils/formValidation";
 
 const emptyForm = { name: "", email: "", message: "" };
 
@@ -40,9 +41,10 @@ export default function Contact() {
     e.preventDefault();
     const next = {};
     if (!form.name.trim()) next.name = "Name is required.";
+    else if (!isValidName(form.name)) next.name = "Use letters, spaces, hyphens, or apostrophes only.";
     if (!form.email.trim()) {
       next.email = "Email is required.";
-    } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+    } else if (!isValidEmail(form.email)) {
       next.email = "Enter a valid email address.";
     }
     if (!form.message.trim()) next.message = "Message is required.";
@@ -137,14 +139,15 @@ export default function Contact() {
                       noValidate
                       className="flex flex-col gap-4"
                     >
-                      <TextField label="Your Name" required value={form.name} onChange={(v) => update("name", v)} error={errors.name} />
-                      <TextField label="Email Address" type="email" required value={form.email} onChange={(v) => update("email", v)} error={errors.email} />
+                      <TextField label="Your Name" required autoComplete="name" maxLength={60} value={form.name} onChange={(v) => update("name", sanitizeName(v))} error={errors.name} />
+                      <TextField label="Email Address" type="email" required autoComplete="email" maxLength={254} value={form.email} onChange={(v) => update("email", v)} error={errors.email} />
                       <label className="flex flex-col gap-1.5">
                         <span className="text-xs font-medium text-neutral-600">
                           Your Message<span className="text-brand-red"> *</span>
                         </span>
                         <textarea
                           rows={6}
+                          maxLength={2000}
                           value={form.message}
                           onChange={(e) => update("message", e.target.value)}
                           className={`w-full rounded-md border px-3 py-2.5 text-sm outline-none transition-colors resize-none ${

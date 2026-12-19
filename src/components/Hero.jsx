@@ -65,7 +65,7 @@ export default function Hero() {
         ))}
       </div>
 
-      <div className="absolute inset-0 bg-ink/60 pointer-events-none" />
+      <div className="absolute inset-0 bg-ink/75 sm:bg-ink/60 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-16 sm:py-20 lg:py-24">
         <motion.div

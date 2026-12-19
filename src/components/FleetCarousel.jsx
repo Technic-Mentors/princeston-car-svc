@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { Briefcase, Users } from "lucide-react";
 
 // Matches the native aspect ratio of the fleet photos themselves, so
 // `object-cover` never has to crop into the vehicle (the cars already fill
 // almost the entire frame edge-to-edge in the source photos).
 const IMAGE_ASPECT = "aspect-[700/257]";
 
-// Short, honest positioning blurbs (no invented capacities or specs).
+// Short positioning blurbs to help visitors compare vehicle types.
 const fleetUseTags = {
   "club-wagon": "Great for larger groups",
   suburban: "Spacious airport & family rides",
@@ -94,10 +95,20 @@ function FleetFlipCard({ vehicle }) {
         {/* Back face */}
         <div
           style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
-          className={`${IMAGE_ASPECT} absolute inset-0 rounded-lg border border-brand-red/40 bg-ink flex flex-col items-center justify-center text-center p-4`}
+          className="absolute inset-0 rounded-lg border border-brand-red/40 bg-ink flex flex-col items-center justify-center text-center p-3"
         >
           <h3 className="text-white font-semibold text-sm mb-1">{vehicle.name}</h3>
           {tag && <p className="text-neutral-300 text-xs">{tag}</p>}
+          <div className="mt-2 space-y-1 text-[10px] text-neutral-200">
+            <p className="flex items-center justify-center gap-1">
+              <Users size={12} className="text-brand-red" />
+              Up to {vehicle.passengerCapacity} passengers
+            </p>
+            <p className="flex items-center justify-center gap-1">
+              <Briefcase size={12} className="text-brand-red" />
+              {vehicle.luggageCapacity}
+            </p>
+          </div>
           <span className="mt-3 text-brand-red text-xs font-semibold">View in Fleet &rarr;</span>
         </div>
       </motion.div>

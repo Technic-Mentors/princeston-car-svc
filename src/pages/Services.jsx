@@ -303,7 +303,12 @@ export default function Services() {
                 >
                   <Quote size={22} className="text-brand-red/40" />
                   <p className="text-sm text-neutral-700 leading-relaxed flex-1">{t.quote}</p>
-                  <p className="text-xs font-semibold text-ink">{t.author}</p>
+                  <div className="flex items-center gap-2 border-t border-neutral-100 pt-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-red/10 text-xs font-bold text-brand-red">
+                      {t.author.split(/[,\s]+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("")}
+                    </span>
+                    <p className="truncate text-xs font-semibold text-ink">{t.author}</p>
+                  </div>
                 </motion.div>
               </Reveal>
             ))}

@@ -76,7 +76,7 @@ export default function Fleet() {
             <SectionHeading
               eyebrow="Premium Vehicles"
               title="A Vehicle for Every Occasion"
-              description="From sedans for a single passenger to vans for a full group, every vehicle is insured, bonded, inspected, clean, and GPS-equipped."
+              description="Compare approximate passenger and luggage capacities for our insured, bonded, inspected, clean, and GPS-equipped sedans, SUVs, and vans."
               align="center"
             />
           </Reveal>
@@ -106,6 +106,9 @@ export default function Fleet() {
               </Reveal>
             ))}
           </div>
+          <p className="mt-5 text-center text-xs text-neutral-500">
+            Passenger counts exclude the driver. Capacities are estimates; luggage space varies by bag size, group size, and vehicle configuration. Please confirm when booking.
+          </p>
         </div>
       </section>
 
