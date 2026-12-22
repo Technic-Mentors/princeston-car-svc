@@ -50,7 +50,7 @@ export default function PageHero({ title, subtitle, image }) {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="max-w-xl lg:max-w-md xl:max-w-2xl text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] text-white [text-shadow:_0_2px_16px_rgb(0_0_0_/_85%),_0_1px_3px_rgb(0_0_0_/_90%)]"
+          className="max-w-xl lg:max-w-sm xl:max-w-xl text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] text-white [text-shadow:_0_2px_16px_rgb(0_0_0_/_85%),_0_1px_3px_rgb(0_0_0_/_90%)]"
         >
           {title}
         </motion.h1>

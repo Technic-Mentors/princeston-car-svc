@@ -8,7 +8,7 @@ export default function HeroContactCard({ delay = 0.25 }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay, ease: "easeOut" }}
-      className="relative w-full mb-8 lg:mb-0 lg:absolute lg:w-[400px] xl:w-[460px] lg:right-4 xl:right-8 lg:top-1/2 lg:-translate-y-1/2"
+      className="relative w-full mb-8 lg:mb-0 lg:absolute lg:w-[430px] xl:w-[500px] lg:right-4 xl:right-8 lg:top-1/2 lg:-translate-y-1/2"
     >
       <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-ink/40 backdrop-blur-md shadow-2xl p-6 sm:p-7">
         <span className="absolute -top-4 -left-4 w-16 h-16 rounded-2xl bg-brand-red rotate-12 opacity-80 blur-[2px] pointer-events-none" />
@@ -23,7 +23,7 @@ export default function HeroContactCard({ delay = 0.25 }) {
               <a
                 key={phone}
                 href={`tel:${phone.replace(/[^0-9]/g, "")}`}
-                className="block text-white font-extrabold text-xl sm:text-2xl leading-tight hover:text-brand-red-light transition-colors"
+                className="block text-white font-extrabold text-2xl sm:text-3xl leading-tight whitespace-nowrap hover:text-brand-red-light transition-colors"
               >
                 {phone.replace(/^(\d{3})-(\d{3})-(\d{4})$/, "($1) $2-$3")}
               </a>
