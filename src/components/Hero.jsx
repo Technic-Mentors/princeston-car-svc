@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import HeroContactCard from "./HeroContactCard";
 
 const slides = [
   {
@@ -68,11 +69,13 @@ export default function Hero() {
       <div className="absolute inset-0 bg-ink/75 sm:bg-ink/60 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <HeroContactCard />
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="max-w-xl"
+          className="max-w-xl lg:max-w-md xl:max-w-xl"
         >
           <div className="mb-5">
             <span className="inline-flex max-w-full items-center rounded-full bg-brand-red px-4 py-2 sm:px-6 sm:py-3 text-base sm:text-2xl lg:text-3xl font-extrabold tracking-wide uppercase text-white shadow-lg shadow-brand-red/30">

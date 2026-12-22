@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Menu, X, ChevronDown, Phone } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import logo from "../assets/brand/logo.png";
-import { contactInfo } from "../data/company";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -53,7 +52,7 @@ export default function Navbar() {
           />
         </Link>
 
-        <nav className="hidden lg:flex lg:ml-6 lg:mr-auto items-center gap-5 xl:gap-6">
+        <nav className="hidden lg:flex flex-1 items-center justify-center gap-5 xl:gap-6">
           {navLinks.map((link) =>
             link.children ? (
               <div
@@ -110,31 +109,7 @@ export default function Navbar() {
           )}
         </nav>
 
-        <div className="hidden lg:flex flex-row items-center gap-1 xl:gap-3">
-          {contactInfo.phones.map((phone) => (
-            <a
-              key={phone}
-              href={`tel:${phone.replace(/[^0-9]/g, "")}`}
-              className="flex items-center gap-1.5 whitespace-nowrap text-brand-red font-extrabold text-xl lg:text-3xl xl:text-4xl 2xl:text-5xl leading-tight hover:text-brand-red-light transition-colors"
-            >
-              <Phone size={20} className="shrink-0 lg:h-6 lg:w-6 xl:h-7 xl:w-7 2xl:h-8 2xl:w-8" />
-              {phone}
-            </a>
-          ))}
-        </div>
-
-        <div className="flex lg:hidden flex-col items-center gap-0.5">
-          {contactInfo.phones.map((phone) => (
-            <a
-              key={phone}
-              href={`tel:${phone.replace(/[^0-9]/g, "")}`}
-              className="flex items-center gap-1 whitespace-nowrap text-brand-red text-sm font-extrabold leading-tight"
-            >
-              <Phone size={14} className="shrink-0" />
-              {phone.replace(/^(\d{3})-(\d{3})-(\d{4})$/, "($1) $2-$3")}
-            </a>
-          ))}
-        </div>
+        <div aria-hidden="true" className="hidden lg:block shrink-0 w-[150px] xl:w-[190px]" />
 
         <button
           className="lg:hidden shrink-0 rounded-full bg-neutral-100 p-2 text-ink hover:bg-neutral-200 transition-colors"

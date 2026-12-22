@@ -3,7 +3,6 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import TopBar from "../components/TopBar";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
@@ -54,7 +53,6 @@ export default function MainLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <div className="sticky top-0 z-50">
-        <TopBar />
         <Navbar />
       </div>
       <main className="flex-1">
