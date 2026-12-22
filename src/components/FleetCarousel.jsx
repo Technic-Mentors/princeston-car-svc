@@ -12,8 +12,8 @@ const IMAGE_ASPECT = "aspect-[700/257]";
 const fleetUseTags = {
   "club-wagon": "Great for larger groups",
   suburban: "Spacious airport & family rides",
-  mkt: "Smooth, upscale crossover comfort",
-  "escape-hybrid": "Eco-friendly city rides",
+  "toyota-highlander": "Smooth, upscale crossover comfort",
+  "toyota-avalon": "Refined, comfortable sedan rides",
   sedan: "Classic executive comfort",
   toyota: "Reliable everyday rides",
 };

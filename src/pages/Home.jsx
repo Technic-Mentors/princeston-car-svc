@@ -60,7 +60,7 @@ const trustTimeline = [
 ];
 
 const galleryTeaser = [
-  { src: "/assets/fleet/mkt.jpg", alt: "MKT luxury crossover" },
+  { src: "/assets/fleet/toyota-highlander.avif", alt: "Toyota Highlander SUV" },
   { src: "/assets/services/train-station.jpg", alt: "Train station transfer" },
   { src: "/assets/about/chauffeur-vehicle.jpg", alt: "Chauffeur-driven vehicle" },
   { src: "/assets/locations/princeton-cityscape.jpg", alt: "Princeton cityscape" },
