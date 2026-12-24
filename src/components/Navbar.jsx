@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import logo from "../assets/brand/logo.png";
+import logo from "../assets/brand/princeton-shield-logo.png";
+import { contactInfo } from "../data/company";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -42,13 +43,13 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
 
   return (
-    <header className="bg-white lg:bg-ink/95 backdrop-blur border-b border-neutral-200 lg:border-hairline">
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 h-20 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
+    <header className="bg-black backdrop-blur border-b border-hairline">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 h-[66px] sm:h-[80px] lg:h-[94px] xl:h-[106px] flex items-center justify-between gap-2 sm:gap-6">
         <Link to="/" className="flex items-center shrink-0" onClick={() => setMobileOpen(false)}>
           <img
             src={logo}
             alt="Princeton Car Services"
-            className="h-12 w-[112px] object-contain min-[360px]:w-[150px] sm:h-10 sm:w-auto xl:h-auto xl:w-[190px]"
+            className="h-[58px] w-auto object-contain sm:h-[70px] lg:h-[84px] xl:h-[94px]"
           />
         </Link>
 
@@ -109,7 +110,31 @@ export default function Navbar() {
           )}
         </nav>
 
-        <div aria-hidden="true" className="hidden lg:block shrink-0 w-[150px] xl:w-[190px]" />
+        <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 lg:hidden">
+          {contactInfo.phones.map((phone) => (
+            <a
+              key={phone}
+              href={`tel:${phone.replace(/[^0-9]/g, "")}`}
+              className="inline-flex items-center gap-1 whitespace-nowrap text-white text-[clamp(0.875rem,4.5vw,1.25rem)] font-extrabold leading-tight hover:text-brand-red transition-colors"
+            >
+              <Phone size={12} className="shrink-0 text-brand-red" />
+              {phone.replace(/^(\d{3})-(\d{3})-(\d{4})$/, "($1) $2-$3")}
+            </a>
+          ))}
+        </div>
+
+        <div className="hidden lg:flex flex-col items-end gap-0.5 shrink-0">
+          {contactInfo.phones.map((phone) => (
+            <a
+              key={phone}
+              href={`tel:${phone.replace(/[^0-9]/g, "")}`}
+              className="inline-flex items-center gap-2 whitespace-nowrap text-white font-extrabold text-[35px] xl:text-[46px] leading-none hover:text-brand-red transition-colors"
+            >
+              <Phone size={28} className="shrink-0 text-brand-red" />
+              {phone.replace(/^(\d{3})-(\d{3})-(\d{4})$/, "($1) $2-$3")}
+            </a>
+          ))}
+        </div>
 
         <button
           className="lg:hidden shrink-0 rounded-full bg-neutral-100 p-2 text-ink hover:bg-neutral-200 transition-colors"
