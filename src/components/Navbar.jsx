@@ -2,7 +2,7 @@ import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import logo from "../assets/brand/princeton-shield-logo.png";
+import logo from "../assets/brand/princeton-emblem.png";
 import { contactInfo } from "../data/company";
 
 const navLinks = [
@@ -23,8 +23,8 @@ const navLinks = [
 ];
 
 function linkClass({ isActive }) {
-  return `group relative text-sm font-medium transition-colors hover:text-brand-red ${
-    isActive ? "text-brand-red" : "text-neutral-200"
+  return `group relative text-base xl:text-lg font-semibold transition-colors hover:text-brand-red ${
+    isActive ? "text-brand-red" : "text-ink"
   }`;
 }
 
@@ -43,17 +43,17 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
 
   return (
-    <header className="bg-black backdrop-blur border-b border-hairline">
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 h-[66px] sm:h-[80px] lg:h-[94px] xl:h-[106px] flex items-center justify-between gap-2 sm:gap-6">
+    <header className="bg-white backdrop-blur border-b border-neutral-200">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 h-[68px] sm:h-[82px] lg:h-[96px] xl:h-[108px] flex items-center justify-between gap-2 sm:gap-6">
         <Link to="/" className="flex items-center shrink-0" onClick={() => setMobileOpen(false)}>
           <img
             src={logo}
             alt="Princeton Car Services"
-            className="h-[58px] w-auto object-contain sm:h-[70px] lg:h-[84px] xl:h-[94px]"
+            className="h-[64px] w-auto object-contain sm:h-[78px] lg:h-[92px] xl:h-[104px]"
           />
         </Link>
 
-        <nav className="hidden lg:flex flex-1 items-center justify-center gap-5 xl:gap-6">
+        <nav className="hidden lg:flex flex-1 items-center justify-center gap-6 xl:gap-8">
           {navLinks.map((link) =>
             link.children ? (
               <div
@@ -115,7 +115,7 @@ export default function Navbar() {
             <a
               key={phone}
               href={`tel:${phone.replace(/[^0-9]/g, "")}`}
-              className="inline-flex items-center gap-1 whitespace-nowrap text-white text-[clamp(0.875rem,4.5vw,1.25rem)] font-extrabold leading-tight hover:text-brand-red transition-colors"
+              className="inline-flex items-center gap-1 whitespace-nowrap text-brand-red text-[clamp(0.875rem,4.5vw,1.25rem)] font-extrabold leading-tight hover:text-brand-red-dark transition-colors"
             >
               <Phone size={12} className="shrink-0 text-brand-red" />
               {phone.replace(/^(\d{3})-(\d{3})-(\d{4})$/, "($1) $2-$3")}
@@ -128,9 +128,9 @@ export default function Navbar() {
             <a
               key={phone}
               href={`tel:${phone.replace(/[^0-9]/g, "")}`}
-              className="inline-flex items-center gap-2 whitespace-nowrap text-white font-extrabold text-[35px] xl:text-[46px] leading-none hover:text-brand-red transition-colors"
+              className="inline-flex items-center gap-2 whitespace-nowrap text-brand-red font-extrabold text-[30px] xl:text-[36px] leading-none hover:text-brand-red-dark transition-colors"
             >
-              <Phone size={28} className="shrink-0 text-brand-red" />
+              <Phone size={24} className="shrink-0 text-brand-red" />
               {phone.replace(/^(\d{3})-(\d{3})-(\d{4})$/, "($1) $2-$3")}
             </a>
           ))}

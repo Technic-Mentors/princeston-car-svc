@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, ChevronRight, Heart, ArrowUp, ExternalLink } from "lucide-react";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "./SocialIcons";
-import logo from "../assets/brand/logo.png";
+import logo from "../assets/brand/princeton-emblem.png";
 import { contactInfo } from "../data/company";
 
 const quickLinks = [
@@ -25,7 +25,7 @@ function scrollToTop() {
 
 export default function Footer() {
   return (
-    <footer className="relative bg-ink border-t border-hairline text-neutral-400 overflow-hidden">
+    <footer className="relative bg-white border-t border-neutral-200 text-neutral-600 overflow-hidden">
       <div
         aria-hidden
         className="absolute -left-10 -bottom-16 w-48 h-48 bg-brand-red/20 rotate-45 pointer-events-none"
@@ -40,18 +40,18 @@ export default function Footer() {
         <path
           className="animate-silhouette-a"
           d="M10,45 L18,45 Q22,30 40,28 L70,28 Q78,18 100,18 L130,18 Q142,28 150,28 L185,28 Q192,30 192,40 L192,45 L10,45 Z"
-          fill="#2a2a2a"
+          fill="#e5e5e5"
         />
         <path
           className="animate-silhouette-b"
           d="M8,45 L14,45 Q16,34 30,33 L55,33 Q62,22 85,20 L140,20 Q150,22 156,33 L186,33 Q192,34 192,42 L192,45 L8,45 Z"
-          fill="#2a2a2a"
+          fill="#e5e5e5"
         />
       </svg>
 
       <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-6 grid grid-cols-2 md:grid-cols-5 gap-6">
         <div className="col-span-2 md:col-span-1">
-          <img src={logo} alt="Princeton Car Services" className="h-9 w-auto mb-2" />
+          <img src={logo} alt="Princeton Car Services" className="h-28 w-auto mb-2" />
           <p className="text-sm mb-0.5">Your Local Transportation Partner</p>
           <p className="text-xs text-neutral-500 mb-3">
             Reliable, professional rides across Princeton and Mercer County since 1996.
@@ -65,7 +65,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-white font-semibold text-sm mb-2">Quick Links</h3>
+          <h3 className="text-ink font-semibold text-sm mb-2">Quick Links</h3>
           <ul className="flex flex-col gap-1.5 text-sm">
             {quickLinks.map((link) => (
               <li key={link.to}>
@@ -79,7 +79,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-white font-semibold text-sm mb-2">Our Services</h3>
+          <h3 className="text-ink font-semibold text-sm mb-2">Our Services</h3>
           <ul className="flex flex-col gap-1.5 text-sm">
             {serviceLinks.map((link) => (
               <li key={link.label}>
@@ -93,7 +93,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-white font-semibold text-sm mb-2">Contact Us</h3>
+          <h3 className="text-ink font-semibold text-sm mb-2">Contact Us</h3>
           <ul className="flex flex-col gap-2 text-sm">
             {contactInfo.phones.map((phone) => (
               <li key={phone} className="flex items-center gap-2">
@@ -134,8 +134,8 @@ export default function Footer() {
         </div>
 
         <div className="col-span-2 md:col-span-1">
-          <h3 className="text-white font-semibold text-sm mb-2">Find Us</h3>
-          <div className="relative h-36 sm:h-40 overflow-hidden rounded-lg border border-hairline">
+          <h3 className="text-ink font-semibold text-sm mb-2">Find Us</h3>
+          <div className="relative h-36 sm:h-40 overflow-hidden rounded-lg border border-neutral-200">
             <iframe
               title="Princeton Car Services map"
               src={`https://www.google.com/maps?q=${encodeURIComponent(contactInfo.city)}&output=embed`}
@@ -154,7 +154,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="relative border-t border-hairline">
+      <div className="relative border-t border-neutral-200">
         <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-3 flex items-center justify-center text-xs">
           <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-3 text-center">
             <p>&copy; {new Date().getFullYear()} Princeton Car Services. All Rights Reserved.</p>
@@ -164,7 +164,7 @@ export default function Footer() {
                 href="https://technicmentors.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-neutral-300 hover:text-brand-red transition-colors"
+                className="font-semibold text-neutral-700 hover:text-brand-red transition-colors"
               >
                 TechnicMentors
               </a>
@@ -173,7 +173,7 @@ export default function Footer() {
           <button
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="absolute right-4 lg:right-8 w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-neutral-300 hover:text-white hover:border-brand-red transition-colors"
+            className="absolute right-4 lg:right-8 w-8 h-8 rounded-full border border-neutral-200 flex items-center justify-center text-neutral-500 hover:text-brand-red hover:border-brand-red transition-colors"
           >
             <ArrowUp size={14} />
           </button>
